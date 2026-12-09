@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="${NEXUS_PROJECT_DIR:-$(cd "${SCRIPT_DIR}/.." && pwd)}"
+VENV_PY="${PROJECT_DIR}/.venv/bin/python"
+
+# Mode CLI cepat jika stdin berupa pipe, ada flag --cli / -h / --help, atau ada argumen prompt posisional
+USE_CLI=0
+if [[ ! -t 0 ]]; then
+  USE_CLI=1
+fi
+
+ARGS=()
+SKIP_NEXT=0
+for arg in "$@"; do
+  if [[ $SKIP_NEXT -eq 1 ]]; then
+    ARGS+=("$arg")
+    SKIP_NEXT=0
+    continue
+  fi
+  case "$arg" in
+    --cli)
+      USE_CLI=1
+      ;;
+    -h|--help|--no-save)
+      USE_CLI=1
+      ARGS+=("$arg")
+      ;;
+    -t|--temp|--ctx|-s|--system)
+      USE_CLI=1
+      ARGS+=("$arg")
+      SKIP_NEXT=1
+      ;;
+    -m|--model)
+      ARGS+=("$arg")
+      SKIP_NEXT=1
+      ;;
+    -r|--resume|--no-tools)
+      ARGS+=("$arg")
+      ;;
+    -*)
+      USE_CLI=1
+      ARGS+=("$arg")
+      ;;
+    *)
+      USE_CLI=1
+      ARGS+=("$arg")
+      ;;
+  esac
+done
+
+if [[ $USE_CLI -eq 0 && -x "$VENV_PY" ]]; then
+  exec "$VENV_PY" "${PROJECT_DIR}/tui/nexus_tui.py" "${ARGS[@]}"
+fi
+
+if [[ -x "$VENV_PY" ]]; then
+  exec "$VENV_PY" "${PROJECT_DIR}/tui/nexus_cli.py" "${ARGS[@]}"
+fi
+
+exec python3 "${PROJECT_DIR}/tui/nexus_cli.py" "${ARGS[@]}"

@@ -1,0 +1,296 @@
+
+{
+  "tools": [
+    {
+      "name": "http_headers",
+      "description": "HTTP RESPONSE INSPECTOR. Memeriksa HTTP status code, response headers, redirect, server information, dan security headers menggunakan curl. Cocok untuk inspeksi awal komunikasi HTTP dan analisis konfigurasi header keamanan.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "URL target yang akan diperiksa"
+          }
+        },
+        "required": ["url"]
+      },
+      "command": "curl -sSLI --connect-timeout 15 {url}",
+      "timeout": 0,
+      "max_output": 8000,
+      "save_to_kb": false,
+      "enabled": true
+    },
+    {
+      "name": "deep_scan",
+      "description": "NETWORK & SERVICE SCANNER. Melakukan pemetaan jaringan menggunakan Nmap untuk mengidentifikasi port terbuka, service aktif, versi perangkat lunak, dan informasi host. Cocok untuk network reconnaissance dan service enumeration.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "description": "Hostname atau IP target yang akan dipindai"
+          }
+        },
+        "required": ["target"]
+      },
+      "command": "nmap -sV -sC -T3 {target}",
+      "timeout": 0,
+      "max_output": 12000,
+      "save_to_kb": true,
+      "enabled": true
+    },
+    {
+      "name": "sql_scan",
+      "description": "SQL INJECTION ASSESSMENT. Melakukan pengujian keamanan SQL Injection menggunakan sqlmap untuk mengidentifikasi parameter rentan, jenis database, dan indikasi kelemahan query SQL. Cocok untuk pengujian keamanan endpoint aplikasi berbasis database.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "URL endpoint aplikasi yang akan diuji"
+          }
+        },
+        "required": ["url"]
+      },
+      "command": "sqlmap -u {url} --batch --smart --level=1 --risk=1 --threads=1 --timeout=10 --retries=0",
+      "timeout": 0,
+      "max_output": 12000,
+      "save_to_kb": true,
+      "enabled": true
+    },
+    {
+      "name": "wpscan_scan",
+      "description": "WORDPRESS SECURITY AUDITOR. Melakukan audit keamanan WordPress menggunakan WPScan dengan mengidentifikasi versi WordPress, plugin, tema, konfigurasi, serta potensi kerentanan yang diketahui. Cocok untuk security assessment website berbasis WordPress.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "URL website WordPress yang akan diaudit"
+          }
+        },
+        "required": ["url"]
+      },
+      "command": "wpscan --url {url} --no-update",
+      "timeout": 0,
+      "max_output": 12000,
+      "save_to_kb": true,
+      "enabled": true
+    },
+    {
+      "name": "nuclei_scan",
+      "description": "TEMPLATE-BASED VULNERABILITY SCANNER. Melakukan vulnerability assessment menggunakan template Nuclei untuk mendeteksi CVE, security misconfiguration, exposed panels, teknologi rentan, dan berbagai indikasi kelemahan keamanan. Cocok untuk pemindaian kerentanan aplikasi web dan layanan jaringan.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "description": "URL target yang akan diperiksa menggunakan template Nuclei"
+          }
+        },
+        "required": ["target"]
+      },
+      "command": "nuclei -u {target} -severity info,low,medium,high,critical -rl 5",
+      "timeout": 0,
+      "max_output": 12000,
+      "save_to_kb": true,
+      "enabled": true
+    },
+    {
+      "name": "subdomain_enum",
+      "description": "SUBDOMAIN DISCOVERY. Melakukan enumerasi subdomain menggunakan Subfinder untuk menemukan hostname yang terhubung dengan domain utama. Cocok untuk reconnaissance, pemetaan aset digital, dan identifikasi attack surface.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "Domain utama yang akan dilakukan enumerasi subdomain"
+          }
+        },
+        "required": ["domain"]
+      },
+      "command": "subfinder -d {domain} -silent",
+      "timeout": 0,
+      "max_output": 12000,
+      "save_to_kb": true,
+      "enabled": true
+    },
+    {
+      "name": "arjun_params",
+      "description": "HTTP PARAMETER DISCOVERY. Melakukan pencarian parameter HTTP tersembunyi menggunakan Arjun, termasuk parameter GET dan POST yang digunakan aplikasi. Cocok untuk endpoint discovery, pemetaan input aplikasi, dan persiapan pengujian keamanan web.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "URL endpoint aplikasi yang akan dianalisis parameternya"
+          }
+        },
+        "required": ["url"]
+      },
+      "command": "arjun -u {url}",
+      "timeout": 0,
+      "max_output": 12000,
+      "save_to_kb": true,
+      "enabled": true
+    },
+    {
+      "name": "nikto_scan",
+      "description": "WEB SERVER SECURITY AUDITOR. Melakukan pemeriksaan keamanan web server menggunakan Nikto untuk mengidentifikasi file sensitif, direktori umum, default files, konfigurasi server, software usang, dan potensi kelemahan keamanan. Cocok untuk audit konfigurasi dan hardening web server.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "description": "URL web server yang akan diaudit"
+          }
+        },
+        "required": ["target"]
+      },
+      "command": "nikto -h {target}",
+      "timeout": 0,
+      "max_output": 12000,
+      "save_to_kb": true,
+      "enabled": true
+    },
+    {
+      "name": "httpx_probe",
+      "description": "HTTP TECH STACK & LIVE PROBER. Memeriksa status HTTP, judul halaman, teknologi web, server, dan CDN menggunakan ProjectDiscovery httpx. Sangat cepat untuk fingerprinting awal.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "URL target yang akan di-probe"
+          }
+        },
+        "required": ["url"]
+      },
+      "command": "/home/huawei-matebook-d14/.local/bin/httpx -u {url} -silent -status-code -title -tech-detect -web-server -cdn -follow-redirects",
+      "timeout": 0,
+      "max_output": 8000,
+      "save_to_kb": true,
+      "enabled": true
+    },
+    {
+      "name": "waf_detect",
+      "description": "WAF DETECTOR. Mendeteksi keberadaan Web Application Firewall (Cloudflare, ModSecurity, AWS WAF, dll.) menggunakan wafw00f sebelum melakukan scanning agresif.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "URL target yang akan dicek WAF-nya"
+          }
+        },
+        "required": ["url"]
+      },
+      "command": "/home/huawei-matebook-d14/.local/bin/wafw00f {url}",
+      "timeout": 0,
+      "max_output": 6000,
+      "save_to_kb": true,
+      "enabled": true
+    },
+    {
+      "name": "dns_enum",
+      "description": "DNS RECORD & MAIL SECURITY ENUMERATOR. Mengumpulkan record DNS (A, AAAA, CNAME, MX, TXT, NS, SOA) termasuk SPF/DMARC menggunakan dig dan dnsx.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "Domain utama yang akan dienumerasi DNS-nya"
+          }
+        },
+        "required": ["domain"]
+      },
+      "command": "dig +noall +answer {domain} A AAAA MX TXT NS SOA; echo '--- dnsx ---'; printf '%s\\n' {domain} | /home/huawei-matebook-d14/.local/bin/dnsx -silent -a -aaaa -cname -mx -txt -resp",
+      "timeout": 0,
+      "max_output": 8000,
+      "save_to_kb": true,
+      "enabled": true
+    },
+    {
+      "name": "url_harvest",
+      "description": "HISTORICAL URL & ENDPOINT HARVESTER. Mengumpulkan URL, endpoint API, dan file lama dari arsip publik menggunakan gau untuk menemukan permukaan serangan tersembunyi.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "Domain target yang akan dipanen URL arsipnya"
+          }
+        },
+        "required": ["domain"]
+      },
+      "command": "printf '%s\\n' {domain} | /home/huawei-matebook-d14/.local/bin/gau --threads 2 --blacklist png,jpg,jpeg,gif,svg,css,woff,woff2,ico 2>/dev/null | head -n 500",
+      "timeout": 0,
+      "max_output": 12000,
+      "save_to_kb": true,
+      "enabled": true
+    },
+    {
+      "name": "dir_scan",
+      "description": "DIRECTORY & HIDDEN FILE SCANNER. Memindai direktori, panel admin, file backup, dan path sensitif menggunakan dirsearch.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "URL target untuk pemindaian direktori"
+          }
+        },
+        "required": ["url"]
+      },
+      "command": "/home/huawei-matebook-d14/.local/bin/dirsearch -u {url} -t 15 -q --no-color -x 404,429",
+      "timeout": 0,
+      "max_output": 12000,
+      "save_to_kb": true,
+      "enabled": true
+    },
+    {
+      "name": "ffuf_fuzz",
+      "description": "FAST WEB FUZZER. Melakukan fuzzing direktori/endpoint cepat menggunakan ffuf dan wordlist lokal (default ~/pentest/wordlists/common.txt atau api-endpoints.txt).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Base URL target (tanpa /FUZZ di akhir, mis. https://example.com)"
+          },
+          "wordlist": {
+            "type": "string",
+            "description": "Path wordlist lokal (default: /home/huawei-matebook-d14/pentest/wordlists/common.txt)",
+            "default": "/home/huawei-matebook-d14/pentest/wordlists/common.txt"
+          }
+        },
+        "required": ["url"]
+      },
+      "command": "/home/huawei-matebook-d14/.local/bin/ffuf -u {url}/FUZZ -w {wordlist} -t 25 -mc 200,204,301,302,307,401,403 -s",
+      "timeout": 0,
+      "max_output": 12000,
+      "save_to_kb": true,
+      "enabled": true
+    },
+    {
+      "name": "amass_enum",
+      "description": "PASSIVE SUBDOMAIN & ASSET ENUMERATOR. Enumerasi subdomain pasif mendalam menggunakan OWASP Amass.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "Domain target untuk enumerasi pasif Amass"
+          }
+        },
+        "required": ["domain"]
+      },
+      "command": "/home/huawei-matebook-d14/.local/bin/amass enum -passive -d {domain}",
+      "timeout": 0,
+      "max_output": 12000,
+      "save_to_kb": true,
+      "enabled": true
+    }
+  ]
+}
+
